@@ -91,7 +91,7 @@ export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
       >
         <button
           onClick={onOpen}
-          className="animate-soft-pulse flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#46617a] px-5 py-2 text-xs font-medium tracking-widest text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+          className="animate-soft-pulse flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#4c542a] px-5 py-2 text-xs font-medium tracking-widest text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
         >
           <MailOpen className="h-3.5 w-3.5" aria-hidden />
           BUKA
