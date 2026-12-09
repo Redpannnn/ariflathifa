@@ -15,17 +15,17 @@ const RAW_M =
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
   cover: [`${CDN_W}/SLIDE1.jpg`, `${RAW_W}/SLIDE1.jpg`],
-  /** Slide 2 — video pembuka (fallback ke RAW jika jsDelivr limit 20MB) */
+  /** Slide 2 — video pembuka */
   hero: [`${CDN_W}/SLIDE2.mp4`, `${RAW_W}/SLIDE2.mp4`],
-
-  /** Slide 3 — video (.mp4 di folder ARIF-LATHIFA) */
+  /** Slide 3 — video */
   slide3: [`${CDN_W}/SLIDE3.mp4`, `${RAW_W}/SLIDE3.mp4`],
+  /** Slide 4 — gambar */
   slide4: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
-  /** Diarahkan sementara ke SLIDE4.jpg karena SLIDE5.jpg belum ada di repo ARIF-LATHIFA */
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
+  /** Slide penutup */
   slide10: [`${CDN_W}/CLOSING.jpg`, `${RAW_W}/CLOSING.jpg`],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
@@ -83,9 +83,9 @@ export const COVER_LAYOUT = {
   natW: 1080,
   natH: 1920,
   /** Tepi-atas nama tamu — persis di bawah teks "Kepada Yth." */
-  nameTopPct: 0.90,
-  /** Tepi-atas tombol Buka — di atas gambar rumah (puncak joglo ±67%) */
-  buttonTopPct: 0.75,
+  nameTopPct: 0.9,
+  /** Tepi-atas tombol Buka — di atas gambar rumah */
+  buttonTopPct: 0.98,
 };
 
 /**
