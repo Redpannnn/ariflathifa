@@ -1,26 +1,28 @@
 /**
  * Konfigurasi utama website undangan pernikahan
- * The Wedding of Maestro & Farida — Tema "Wayang Serenity"
+ * The Wedding of Arif & Lathifa
  */
 
 const CDN_W =
-  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/VINTAGE-PEACOCK";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ARIF-LATHIFA";
 const CDN_M =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/Maestro-Septi";
 const RAW_W =
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/VINTAGE-PEACOCK";
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/ARIF-LATHIFA";
 const RAW_M =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/Maestro-Septi";
 
 export const ASSET = {
-  /** Slide 1 — cover undangan (video mp4) */
-  cover: [`${CDN_W}/SLIDE1.mp4`, `${RAW_W}/SLIDE1.mp4`],
-  /** Slide 2 — video pembuka (±24MB, fallback ke RAW jika jsDelivr limit 20MB) */
+  /** Slide 1 — cover undangan (gambar jpg) */
+  cover: [`${CDN_W}/SLIDE1.jpg`, `${RAW_W}/SLIDE1.jpg`],
+  /** Slide 2 — video pembuka (fallback ke RAW jika jsDelivr limit 20MB) */
   hero: [`${CDN_W}/SLIDE2.mp4`, `${RAW_W}/SLIDE2.mp4`],
 
-  slide3: [`${CDN_W}/SLIDE3.jpg`, `${RAW_W}/SLIDE3.jpg`],
+  /** Slide 3 — video (.mp4 di folder ARIF-LATHIFA) */
+  slide3: [`${CDN_W}/SLIDE3.mp4`, `${RAW_W}/SLIDE3.mp4`],
   slide4: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
-  slide6: [`${CDN_W}/SLIDE5.jpg`, `${RAW_W}/SLIDE5.jpg`],
+  /** Diarahkan sementara ke SLIDE4.jpg karena SLIDE5.jpg belum ada di repo ARIF-LATHIFA */
+  slide6: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
@@ -38,9 +40,9 @@ export const ASSET = {
 } as const;
 
 export const WEDDING = {
-  couple: "Maestro & Farida",
-  groomShort: "Maestro",
-  brideShort: "Farida",
+  couple: "Arif & Lathifa",
+  groomShort: "Arif",
+  brideShort: "Lathifa",
   groomFull: "Maestro Ade Pratama",
   groomParents: "Bapak Arif & Ibu Dewi",
   brideFull: "Farida Septiani",
@@ -75,7 +77,7 @@ export const GIFT_ADDRESS =
   "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur";
 
 /**
- * Posisi overlay di SLIDE1.mp4 (1080x1920) — cover undangan.
+ * Posisi overlay di SLIDE1.jpg (1080x1920) — cover undangan.
  * Semua nilai dalam persen terhadap ukuran natural media.
  */
 export const COVER_LAYOUT = {
@@ -88,7 +90,7 @@ export const COVER_LAYOUT = {
 };
 
 /**
- * Posisi kotak countdown di SLIDE5.jpg (1080x1120).
+ * Posisi kotak countdown.
  * 4 kotak lengkung: Hari / Jam / Menit / Detik.
  * centersX = pusat-x kotak kiri & kanan (% lebar gambar).
  * rowsY    = pusat-y area angka baris atas & bawah (% tinggi gambar).
