@@ -11,14 +11,14 @@ import RsvpSlide from "./RsvpSlide";
 
 /**
  * Urutan slide:
- *  1. Cover SLIDE1.mp4 — fixed overlay, HILANG PERMANEN setelah tombol Buka
+ *  1. Cover SLIDE1.jpg — fixed overlay, HILANG PERMANEN setelah tombol Buka
  *  2. SLIDE2.mp4 — video pembuka (hero)
- *  3. SLIDE3.jpg — We Found Love (QS. Ar-Rum: 21)
+ *  3. SLIDE3.mp4 — video slide 3
  *  4. SLIDE4.jpg — Bride & Groom
- *  5. SLIDE5.jpg (ASSET.slide6) — Akad & Resepsi
+ *  5. ASSET.slide6 — Akad & Resepsi
  *  6. BG — Gift & Gallery
  *  7. BG — RSVP
- *  8. SLIDE10.jpg — Penutup
+ *  8. CLOSING.jpg (ASSET.slide10) — Penutup
  */
 export default function Invitation() {
   const searchParams = useSearchParams();
@@ -72,15 +72,15 @@ export default function Invitation() {
       {opened && (
         <main className="relative mx-auto w-full max-w-[480px] shadow-[0_0_80px_rgba(0,0,0,0.45)]">
           {/* Slide 2 — video pembuka */}
-          <VideoHero />
+          <VideoHero srcs={ASSET.hero} label="Video pembuka undangan" />
 
-          {/* Slide 3 — We Found Love */}
-          <ImageSlide srcs={ASSET.slide3} alt="We Found Love — QS. Ar-Rum: 21" eager />
+          {/* Slide 3 — video slide 3 (menyambung tanpa jarak) */}
+          <VideoHero srcs={ASSET.slide3} label="We Found Love — QS. Ar-Rum: 21" />
 
           {/* Slide 4 — Bride & Groom */}
-          <ImageSlide srcs={ASSET.slide4} alt="Bride & Groom — Maestro & Farida" />
+          <ImageSlide srcs={ASSET.slide4} alt="Bride & Groom — Arif & Lathifa" />
 
-          {/* Akad Nikah & Resepsi (memakai SLIDE5.jpg dari ASSET.slide6) */}
+          {/* Akad Nikah & Resepsi */}
           <ImageSlide srcs={ASSET.slide6} alt="Detail acara akad nikah dan resepsi" />
 
           {/* Gift & Gallery */}
@@ -90,7 +90,7 @@ export default function Invitation() {
           <RsvpSlide guestName={guestName} />
 
           {/* Penutup */}
-          <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Maestro & Farida" />
+          <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Arif & Lathifa" />
         </main>
       )}
     </div>
