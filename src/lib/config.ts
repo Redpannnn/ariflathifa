@@ -22,7 +22,6 @@ export const ASSET = {
   slide3: [`${CDN_W}/SLIDE3.mp4`, `${RAW_W}/SLIDE3.mp4`],
   slide4: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
   /** Diarahkan sementara ke SLIDE4.jpg karena SLIDE5.jpg belum ada di repo ARIF-LATHIFA */
-  slide6: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
@@ -84,7 +83,7 @@ export const COVER_LAYOUT = {
   natW: 1080,
   natH: 1920,
   /** Tepi-atas nama tamu — persis di bawah teks "Kepada Yth." */
-  nameTopPct: 0.86,
+  nameTopPct: 0.90,
   /** Tepi-atas tombol Buka — di atas gambar rumah (puncak joglo ±67%) */
   buttonTopPct: 0.75,
 };
