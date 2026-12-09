@@ -96,7 +96,7 @@ export default function GiftGallerySlide() {
           <Button
             onClick={() => setShowGift((v) => !v)}
             aria-expanded={showGift}
-            className="mt-7 gap-2 rounded-full bg-[#46617a] px-7 py-2.5 hover:bg-[#3a5268]"
+            className="mt-7 gap-2 rounded-full bg-[#46617a] px-7 py-2.5 hover:bg-[#4c542a]"
           >
             {showGift ? (
               <EyeOff className="h-4 w-4" aria-hidden />
@@ -113,7 +113,7 @@ export default function GiftGallerySlide() {
                   key={gift.bank}
                   className="rounded-2xl border border-[#46617a]/15 bg-white/95 p-4 shadow-sm"
                 >
-                  <p className="flex items-center gap-2 font-elegant font-semibold text-[#31485e]">
+                  <p className="flex items-center gap-2 font-elegant font-semibold text-[#46617a]">
                     <Wallet className="h-4 w-4" aria-hidden />
                     {gift.bank}
                   </p>
