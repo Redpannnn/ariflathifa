@@ -164,7 +164,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="rsvp-name" className="text-[#3d566e]">
+              <Label htmlFor="rsvp-name" className="text-[#46617a]">
                 Nama
               </Label>
               <Input
@@ -177,7 +177,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-[#3d566e]">Kehadiran</Label>
+              <Label className="text-[#46617a]">Kehadiran</Label>
               <RadioGroup
                 value={attendance}
                 onValueChange={setAttendance}
@@ -187,7 +187,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
                   <Label
                     key={opt.value}
                     htmlFor={`att-${opt.value}`}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#46617a]/20 bg-white/90 px-3.5 py-2.5 text-sm font-normal text-[#3d566e] transition has-[[data-state=checked]]:border-[#46617a] has-[[data-state=checked]]:bg-[#46617a]/10"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#46617a]/20 bg-white/90 px-3.5 py-2.5 text-sm font-normal text-[#46617a] transition has-[[data-state=checked]]:border-[#46617a] has-[[data-state=checked]]:bg-[#46617a]/10"
                   >
                     <RadioGroupItem
                       value={opt.value}
@@ -201,7 +201,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="rsvp-count" className="text-[#3d566e]">
+              <Label htmlFor="rsvp-count" className="text-[#46617a]">
                 Jumlah Tamu
               </Label>
               <Select value={count} onValueChange={setCount}>
@@ -222,7 +222,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="rsvp-message" className="text-[#3d566e]">
+              <Label htmlFor="rsvp-message" className="text-[#46617a]">
                 Pesan &amp; Doa
               </Label>
               <Textarea
@@ -296,7 +296,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
                         {initial}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-[#3d566e]">
+                        <p className="truncate text-sm font-medium text-[#46617a]">
                           {u.name}
                         </p>
                         <p className="text-[11px] text-[#64798c]">
