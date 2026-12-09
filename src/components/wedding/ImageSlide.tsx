@@ -4,8 +4,8 @@ import { useState } from "react";
 import SmartImage from "./SmartImage";
 
 type ImageSlideProps = {
-  /** Fallback chain sumber gambar (lokal → CDN). */
-  srcs: readonly string[];
+  /** Fallback chain sumber gambar (CDN → RAW). */
+  srcs?: readonly string[];
   alt: string;
   eager?: boolean;
   /** Warna placeholder sel gambar belum ter-load. */
@@ -14,8 +14,6 @@ type ImageSlideProps = {
 
 /**
  * Section gambar dengan tinggi natural (mengikuti rasio asli gambar).
- * Dipakai buat slide yang desainnya sudah lengkap di gambar
- * (slide 3, 4, 6, 7, dan penutup slide 10).
  */
 export default function ImageSlide({
   srcs,
@@ -24,6 +22,9 @@ export default function ImageSlide({
   bg = "#e8edf0",
 }: ImageSlideProps) {
   const [loaded, setLoaded] = useState(false);
+
+  // Pengaman: jika srcs kosong/undefined, jangan render apa-apa agar tidak crash
+  if (!srcs || srcs.length === 0) return null;
 
   return (
     <section
