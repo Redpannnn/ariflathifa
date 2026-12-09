@@ -56,10 +56,10 @@ export default function GiftGallerySlide() {
       <div className="relative z-10 mx-auto w-full max-w-[440px] space-y-14 px-5 py-16">
         {/* ── Galeri ── */}
         <div>
-          <h2 className="text-center font-script text-4xl text-[#31485e] drop-shadow-sm">
+          <h2 className="text-center font-script text-4xl text-[#4c542a] drop-shadow-sm">
             Our Gallery
           </h2>
-          <p className="mt-1 text-center font-elegant text-sm italic text-[#3d566e] [text-shadow:0_1px_6px_rgba(255,255,255,0.5)]">
+          <p className="mt-1 text-center font-elegant text-sm italic text-[#4c542a] [text-shadow:0_1px_6px_rgba(255,255,255,0.5)]">
             Momen bahagia yang telah kami lalui
           </p>
 
@@ -83,11 +83,11 @@ export default function GiftGallerySlide() {
 
         {/* ── Hadiah ── */}
         <div className="rounded-[3rem] border border-white/70 bg-white/85 px-7 py-10 text-center shadow-[0_20px_60px_rgba(35,52,68,0.35)] backdrop-blur-md">
-          <h2 className="font-script text-4xl text-[#31485e]">
+          <h2 className="font-script text-4xl text-[#4c542a]">
             Wedding Gift
           </h2>
 
-          <p className="mt-4 font-elegant text-[15px] leading-relaxed text-[#4a6478]">
+          <p className="mt-4 font-elegant text-[15px] leading-relaxed text-[#4c542a]">
             Doa restu anda merupakan karunia yang sangat berarti bagi kami,
             dan jika memberi adalah tanda kasih, anda dapat memberikan kado
             secara online.
@@ -117,11 +117,11 @@ export default function GiftGallerySlide() {
                     <Wallet className="h-4 w-4" aria-hidden />
                     {gift.bank}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#64798c]">
+                  <p className="mt-0.5 text-xs text-[#4c542a]">
                     a.n. {gift.holder}
                   </p>
                   <div className="mt-2.5 flex items-center justify-between gap-2">
-                    <p className="font-mono text-sm tracking-wider text-[#3d566e]">
+                    <p className="font-mono text-sm tracking-wider text-[#4c542a]">
                       {gift.account}
                     </p>
                     <Button
@@ -138,7 +138,7 @@ export default function GiftGallerySlide() {
               ))}
 
               <div className="rounded-2xl border border-[#46617a]/15 bg-white/95 p-4 shadow-sm">
-                <p className="flex items-center gap-2 font-elegant font-semibold text-[#31485e]">
+                <p className="flex items-center gap-2 font-elegant font-semibold text-[#4c542a]">
                   <MapPin className="h-4 w-4" aria-hidden />
                   Kirim Kado Fisik
                 </p>
