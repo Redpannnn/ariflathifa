@@ -3,17 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { ASSET } from "@/lib/config";
 
+type VideoHeroProps = {
+  /** Fallback chain sumber video (CDN → RAW). Default ke ASSET.hero */
+  srcs?: readonly string[];
+  label?: string;
+};
+
 /**
- * Slide 2 — Video pembuka (hero).
- * Full-viewport object-cover, autoplay saat terlihat di viewport,
- * pause saat tidak terlihat (hemat bandwidth & CPU).
- * Sumber utama lokal (self-hosted), fallback jsDelivr lalu raw GitHub.
+ * Section video dengan tinggi natural (mengikuti rasio asli video tanpa jarak).
+ * Autoplay saat terlihat di viewport, pause saat tidak terlihat.
  */
-export default function VideoHero() {
+export default function VideoHero({
+  srcs = ASSET.hero,
+  label = "Video undangan",
+}: VideoHeroProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const [srcIdx, setSrcIdx] = useState(0);
-  const sources = ASSET.hero;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -39,21 +45,21 @@ export default function VideoHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-svh w-full overflow-hidden bg-[#e8edf0]"
-      aria-label="Video pembuka undangan"
+      className="relative w-full overflow-hidden bg-[#e8edf0]"
+      aria-label={label}
     >
       <video
         ref={videoRef}
-        src={sources[Math.min(srcIdx, sources.length - 1)]}
+        src={srcs[Math.min(srcIdx, srcs.length - 1)]}
         muted
         loop
         playsInline
         autoPlay
         preload="auto"
         onError={() => {
-          setSrcIdx((i) => (i < sources.length - 1 ? i + 1 : i));
+          setSrcIdx((i) => (i < srcs.length - 1 ? i + 1 : i));
         }}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="block h-auto w-full"
       />
     </section>
   );
