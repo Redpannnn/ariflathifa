@@ -85,7 +85,7 @@ export const COVER_LAYOUT = {
   /** Tepi-atas nama tamu — persis di bawah teks "Kepada Yth." */
   nameTopPct: 0.9,
   /** Tepi-atas tombol Buka — di atas gambar rumah */
-  buttonTopPct: 0.65,
+  buttonTopPct: 0.6,
 };
 
 /**
