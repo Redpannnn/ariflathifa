@@ -77,7 +77,7 @@ export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
         style={{ top: nameTop }}
       >
         <span
-          className="block break-words font-script leading-snug text-[#46617a] [text-shadow:0_1px_10px_rgba(255,255,255,0.85)]"
+          className="block break-words font-script leading-snug text-[#4c542a] [text-shadow:0_1px_10px_rgba(255,255,255,0.85)]"
           style={{ fontSize: nameSize }}
         >
           {guestName}
