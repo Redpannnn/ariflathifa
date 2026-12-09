@@ -15,10 +15,9 @@ import RsvpSlide from "./RsvpSlide";
  *  2. SLIDE2.mp4 — video pembuka (hero)
  *  3. SLIDE3.mp4 — video slide 3
  *  4. SLIDE4.jpg — Bride & Groom
- *  5. ASSET.slide6 — Akad & Resepsi
- *  6. BG — Gift & Gallery
- *  7. BG — RSVP
- *  8. CLOSING.jpg (ASSET.slide10) — Penutup
+ *  5. BG — Gift & Gallery
+ *  6. BG — RSVP
+ *  7. CLOSING.jpg (ASSET.slide10) — Penutup
  */
 export default function Invitation() {
   const searchParams = useSearchParams();
@@ -79,9 +78,6 @@ export default function Invitation() {
 
           {/* Slide 4 — Bride & Groom */}
           <ImageSlide srcs={ASSET.slide4} alt="Bride & Groom — Arif & Lathifa" />
-
-          {/* Akad Nikah & Resepsi */}
-          <ImageSlide srcs={ASSET.slide6} alt="Detail acara akad nikah dan resepsi" />
 
           {/* Gift & Gallery */}
           <GiftGallerySlide />
