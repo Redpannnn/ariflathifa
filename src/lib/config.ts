@@ -77,14 +77,14 @@ export const WEDDING_DATE = WEDDING.akad.dateISO;
 export const MAPS_BUTTON_LAYOUT = {
   label: "Lihat Lokasi Acara",
   /** Jarak dari bawah gambar (%). Makin besar = makin naik ke atas */
-  bottomPct: 7.5,
+  bottomPct: 27.5,
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Ukuran lebar & tinggi tombol */
-  paddingX: 22, // kiri-kanan (px) — makin besar makin lebar
-  paddingY: 8, // atas-bawah (px) — makin besar makin tinggi
-  fontSize: 10, // ukuran teks (px)
-  iconSize: 12, // ukuran ikon pin maps (px)
+  paddingX: 20, // kiri-kanan (px) — makin besar makin lebar
+  paddingY: 6, // atas-bawah (px) — makin besar makin tinggi
+  fontSize: 8, // ukuran teks (px)
+  iconSize: 10, // ukuran ikon pin maps (px)
 };
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
