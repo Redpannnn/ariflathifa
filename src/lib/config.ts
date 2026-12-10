@@ -77,7 +77,7 @@ export const WEDDING_DATE = WEDDING.akad.dateISO;
 export const MAPS_BUTTON_LAYOUT = {
   label: "Lokasi Acara",
   /** Jarak dari bawah gambar (%). Makin besar = makin naik ke atas */
-  bottomPct: 38,
+  bottomPct: 38.5,
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Ukuran lebar & tinggi tombol */
@@ -89,13 +89,13 @@ export const MAPS_BUTTON_LAYOUT = {
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
 export const GIFTS = [
-  { bank: "BCA", account: "1234567890", holder: "Farida Septiani" },
-  { bank: "MANDIRI", account: "1630011226407", holder: "Maestro Ade Pratama" },
+  { bank: "Seabank", account: "901321519122", holder: "Moh Arif Dimyati" },
+  { bank: "DANA", account: "085748100844", holder: "Moh Arif Dimyati" },
 ];
 
 /** Alamat kirim kado fisik (opsional, tampil di kartu hadiah). */
 export const GIFT_ADDRESS =
-  "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur";
+  "Dsn. Tlanak RT 11 RW 01, Ds Mudung, Kec. Kepoh Baru, Kab. Bojonegoro,  Jawa Timur";
 
 /**
  * Posisi overlay di SLIDE1.jpg (1080x1920) — cover undangan.
