@@ -25,7 +25,6 @@ export default function Invitation() {
     : "Tamu Undangan";
   const guestName = resolvedName ?? literalName;
 
-  // Siapkan instance Audio begitu komponen dimuat
   useEffect(() => {
     const audio = new Audio(ASSET.music);
     audio.loop = true;
@@ -74,7 +73,6 @@ export default function Invitation() {
     };
   }, [opened]);
 
-  // Trigger utama: langsung play saat tombol BUKA diklik (masuk Slide 2)
   const handleOpen = () => {
     setOpened(true);
     window.scrollTo(0, 0);
@@ -88,7 +86,6 @@ export default function Invitation() {
     }
   };
 
-  // Backup: jika user menyentuh/scroll layar di Slide 2 tapi audio belum jalan
   useEffect(() => {
     if (!opened || isPlaying) return;
 
@@ -142,12 +139,12 @@ export default function Invitation() {
           {/* Penutup */}
           <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Arif & Lathifa" />
 
-          {/* Tombol melayang Play/Pause musik di pojok kanan bawah */}
+          {/* Tombol melayang Play/Pause musik */}
           <button
             type="button"
             onClick={toggleMusic}
             aria-label={isPlaying ? "Matikan musik" : "Putar musik"}
-            className="fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/75 bg-[#46617a]/90 text-white shadow-lg backdrop-blur-md transition hover:bg-[#4c542a] active:scale-95"
+            className="fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/75 bg-[#4b5d3b]/90 text-white shadow-lg backdrop-blur-md transition hover:opacity-90 active:scale-95"
           >
             {isPlaying ? (
               <Volume2 className="h-5 w-5 animate-pulse" aria-hidden />
