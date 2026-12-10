@@ -195,7 +195,7 @@ export default function GiftGallerySlide() {
               ))}
 
               <div className="rounded-2xl border border-[#46617a]/15 bg-white/95 p-4 shadow-sm">
-                <p className="flex items-center gap-2 font-elegant font-semibold text-[#46617a]">
+                <p className="flex items-center gap-2 font-elegant font-semibold text-[#4c542a]">
                   <MapPin className="h-4 w-4" aria-hidden />
                   Kirim Kado Fisik
                 </p>
