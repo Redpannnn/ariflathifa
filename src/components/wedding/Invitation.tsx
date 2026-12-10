@@ -25,6 +25,32 @@ export default function Invitation() {
     : "Tamu Undangan";
   const guestName = resolvedName ?? literalName;
 
+  // Siapkan instance Audio begitu komponen dimuat
+  useEffect(() => {
+    const audio = new Audio(ASSET.music);
+    audio.loop = true;
+    audio.preload = "auto";
+    audioRef.current = audio;
+
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+    const onError = () => {
+      console.error("Gagal memuat file audio:", ASSET.music);
+      setIsPlaying(false);
+    };
+
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("error", onError);
+
+    return () => {
+      audio.pause();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("error", onError);
+    };
+  }, []);
+
   useEffect(() => {
     if (!code) return;
     let alive = true;
@@ -48,38 +74,52 @@ export default function Invitation() {
     };
   }, [opened]);
 
-  // Putar lagu otomatis saat tombol BUKA diklik
+  // Trigger utama: langsung play saat tombol BUKA diklik (masuk Slide 2)
   const handleOpen = () => {
     setOpened(true);
     window.scrollTo(0, 0);
 
-    if (audioRef.current) {
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play().catch((err) => {
+        console.warn("Autoplay tertahan browser:", err);
+      });
     }
   };
 
-  // Tombol play / pause manual
+  // Backup: jika user menyentuh/scroll layar di Slide 2 tapi audio belum jalan
+  useEffect(() => {
+    if (!opened || isPlaying) return;
+
+    const unlockAudio = () => {
+      if (audioRef.current && audioRef.current.paused) {
+        audioRef.current.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener("touchstart", unlockAudio, { once: true });
+    window.addEventListener("click", unlockAudio, { once: true });
+
+    return () => {
+      window.removeEventListener("touchstart", unlockAudio);
+      window.removeEventListener("click", unlockAudio);
+    };
+  }, [opened, isPlaying]);
+
   const toggleMusic = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
     } else {
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
+      audio.play().catch(() => {});
     }
   };
 
   return (
     <div className="min-h-svh w-full bg-[#e8edf1]">
-      {/* Elemen audio tersembunyi (looping terus-menerus) */}
-      <audio ref={audioRef} src={ASSET.music} loop preload="auto" />
-
       {!opened && <CoverSlide guestName={guestName} onOpen={handleOpen} />}
 
       {opened && (
