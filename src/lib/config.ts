@@ -6,11 +6,11 @@
 const CDN_W =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ARIF-LATHIFA";
 const CDN_M =
-  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/Maestro-Septi";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ARIF-LATHIFA";
 const RAW_W =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/ARIF-LATHIFA";
 const RAW_M =
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/Maestro-Septi";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ARIF-LATHIFA";
 
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
@@ -30,11 +30,11 @@ export const ASSET = {
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
   gallery: [
-    [`${CDN_M}/4.jpg`, `${RAW_M}/4.jpg`],
-    [`${CDN_M}/5.jpg`, `${RAW_M}/5.jpg`],
-    [`${CDN_M}/6.jpg`, `${RAW_M}/6.jpg`],
-    [`${CDN_M}/7.jpg`, `${RAW_M}/7.jpg`],
-    [`${CDN_M}/8.jpg`, `${RAW_M}/8.jpg`],
+    [`${CDN_M}/P1P2.jpg`, `${RAW_M}/P1P2.jpg`],
+    [`${CDN_M}/P2P2.jpg`, `${RAW_M}/P2P2.jpg`],
+    [`${CDN_M}/P3P2.jpg`, `${RAW_M}/P3P2.jpg`],
+    [`${CDN_M}/P4P2.jpg`, `${RAW_M}/P4P2.jpg`],
+    [`${CDN_M}/P5P2.jpg`, `${RAW_M}/P5P2.jpg`],
   ],
 } as const;
 
