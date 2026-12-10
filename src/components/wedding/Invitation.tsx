@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Volume2, VolumeX } from "lucide-react";
 import { ASSET } from "@/lib/config";
 import CoverSlide from "./CoverSlide";
 import VideoHero from "./VideoHero";
@@ -10,32 +11,20 @@ import BrideGroomSlide from "./BrideGroomSlide";
 import GiftGallerySlide from "./GiftGallerySlide";
 import RsvpSlide from "./RsvpSlide";
 
-/**
- * Urutan slide:
- *  1. Cover SLIDE1.jpg — fixed overlay, HILANG PERMANEN setelah tombol Buka
- *  2. SLIDE2.mp4 — video pembuka (hero)
- *  3. SLIDE3.mp4 — video slide 3
- *  4. SLIDE4.jpg — Bride & Groom + Countdown
- *  5. BG — Gift & Gallery
- *  6. BG — RSVP
- *  7. CLOSING.jpg (ASSET.slide10) — Penutup
- */
 export default function Invitation() {
   const searchParams = useSearchParams();
   const code = (searchParams.get("to") ?? "").trim();
 
   const [opened, setOpened] = useState(false);
-  // Nama tamu hasil lookup (null = belum/belum perlu lookup)
+  const [isPlaying, setIsPlaying] = useState(false);
   const [resolvedName, setResolvedName] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Nama default: literal dari URL ?to=..., atau "Tamu Undangan"
   const literalName = code
     ? decodeURIComponent(code).replace(/\+/g, " ")
     : "Tamu Undangan";
   const guestName = resolvedName ?? literalName;
 
-  // Resolusi nama tamu: /?to=<kode> → cek ke database.
-  // Kalau kode tidak terdaftar → tetap pakai literal dari URL.
   useEffect(() => {
     if (!code) return;
     let alive = true;
@@ -52,7 +41,6 @@ export default function Invitation() {
     };
   }, [code, literalName]);
 
-  // Kunci scroll selama cover terbuka
   useEffect(() => {
     document.body.style.overflow = opened ? "" : "hidden";
     return () => {
@@ -60,21 +48,46 @@ export default function Invitation() {
     };
   }, [opened]);
 
+  // Putar lagu otomatis saat tombol BUKA diklik
   const handleOpen = () => {
     setOpened(true);
     window.scrollTo(0, 0);
+
+    if (audioRef.current) {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    }
+  };
+
+  // Tombol play / pause manual
+  const toggleMusic = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    }
   };
 
   return (
-    <div className="min-h-svh w-full bg-[#f4f3ef]">
+    <div className="min-h-svh w-full bg-[#e8edf1]">
+      {/* Elemen audio tersembunyi (looping terus-menerus) */}
+      <audio ref={audioRef} src={ASSET.music} loop preload="auto" />
+
       {!opened && <CoverSlide guestName={guestName} onOpen={handleOpen} />}
 
       {opened && (
-        <main className="relative mx-auto w-full max-w-[480px] shadow-[0_0_80px_rgba(0,0,0,0.45)]">
+        <main className="relative mx-auto w-full max-w-[480px] shadow-[0_0_50px_rgba(0,0,0,0.12)]">
           {/* Slide 2 — video pembuka */}
           <VideoHero srcs={ASSET.hero} label="Video pembuka undangan" />
 
-          {/* Slide 3 — video slide 3 (menyambung tanpa jarak) */}
+          {/* Slide 3 — video slide 3 */}
           <VideoHero srcs={ASSET.slide3} label="We Found Love — QS. Ar-Rum: 21" />
 
           {/* Slide 4 — Bride & Groom + Countdown */}
@@ -88,6 +101,20 @@ export default function Invitation() {
 
           {/* Penutup */}
           <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Arif & Lathifa" />
+
+          {/* Tombol melayang Play/Pause musik di pojok kanan bawah */}
+          <button
+            type="button"
+            onClick={toggleMusic}
+            aria-label={isPlaying ? "Matikan musik" : "Putar musik"}
+            className="fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/75 bg-[#46617a]/90 text-white shadow-lg backdrop-blur-md transition hover:bg-[#4c542a] active:scale-95"
+          >
+            {isPlaying ? (
+              <Volume2 className="h-5 w-5 animate-pulse" aria-hidden />
+            ) : (
+              <VolumeX className="h-5 w-5" aria-hidden />
+            )}
+          </button>
         </main>
       )}
     </div>
