@@ -6,6 +6,7 @@ import { ASSET } from "@/lib/config";
 import CoverSlide from "./CoverSlide";
 import VideoHero from "./VideoHero";
 import ImageSlide from "./ImageSlide";
+import BrideGroomSlide from "./BrideGroomSlide";
 import GiftGallerySlide from "./GiftGallerySlide";
 import RsvpSlide from "./RsvpSlide";
 
@@ -14,7 +15,7 @@ import RsvpSlide from "./RsvpSlide";
  *  1. Cover SLIDE1.jpg — fixed overlay, HILANG PERMANEN setelah tombol Buka
  *  2. SLIDE2.mp4 — video pembuka (hero)
  *  3. SLIDE3.mp4 — video slide 3
- *  4. SLIDE4.jpg — Bride & Groom
+ *  4. SLIDE4.jpg — Bride & Groom + Countdown
  *  5. BG — Gift & Gallery
  *  6. BG — RSVP
  *  7. CLOSING.jpg (ASSET.slide10) — Penutup
@@ -76,8 +77,8 @@ export default function Invitation() {
           {/* Slide 3 — video slide 3 (menyambung tanpa jarak) */}
           <VideoHero srcs={ASSET.slide3} label="We Found Love — QS. Ar-Rum: 21" />
 
-          {/* Slide 4 — Bride & Groom */}
-          <ImageSlide srcs={ASSET.slide4} alt="Bride & Groom — Arif & Lathifa" />
+          {/* Slide 4 — Bride & Groom + Countdown */}
+          <BrideGroomSlide />
 
           {/* Gift & Gallery */}
           <GiftGallerySlide />
