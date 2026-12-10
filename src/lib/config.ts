@@ -30,10 +30,10 @@ export const ASSET = {
 
   /** Backsound musik (ganti urutan pertama dengan URL yang sudah dites buka di browser) */
   music: [
-    `${CDN_W}/mabroukalina.mp3`,
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/mabroukalina.mp3",
-    `${RAW_W}/mabroukalina.mp3`,
-    "/music/mabroukalina.mp3",
+    `${CDN_W}/ramysabry.mp3`,
+    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ramysabry.mp3",
+    `${RAW_W}/ramysabry.mp3`,
+    "/music/ramysabry.mp3",
   ],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
