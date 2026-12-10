@@ -46,6 +46,11 @@
 }
 
 :root {
+  --font-geist-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-greatvibes: "Great Vibes", cursive;
+
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
