@@ -74,8 +74,7 @@ export const WEDDING = {
 export const WEDDING_DATE = WEDDING.akad.dateISO;
 
 /**
- * Pengaturan posisi & ukuran tombol Google Maps di Slide 4 (dalam persen/px)
- * Ubah angka di bawah ini untuk menggeser atau membesarkan/mengecilkan tombol.
+ * Pengaturan posisi, ukuran, & warna tombol Google Maps di Slide 4
  */
 export const MAPS_BUTTON_LAYOUT = {
   label: "Lokasi Acara",
@@ -84,10 +83,13 @@ export const MAPS_BUTTON_LAYOUT = {
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Ukuran lebar & tinggi tombol */
-  paddingX: 17, // kiri-kanan (px) — makin besar makin lebar
-  paddingY: 6, // atas-bawah (px) — makin besar makin tinggi
+  paddingX: 17, // kiri-kanan (px)
+  paddingY: 6, // atas-bawah (px)
   fontSize: 7, // ukuran teks (px)
   iconSize: 8, // ukuran ikon pin maps (px)
+  /** Warna tombol (kode hex) */
+  bgColor: "#4b5d3b", // hijau sage menyatu dengan tema
+  textColor: "#ffffff", // warna teks & ikon
 };
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
@@ -98,32 +100,25 @@ export const GIFTS = [
 
 /** Alamat kirim kado fisik (opsional, tampil di kartu hadiah). */
 export const GIFT_ADDRESS =
-  "Dsn. Tlanak RT 11 RW 01, Ds Mudung, Kec. Kepoh Baru, Kab. Bojonegoro,  Jawa Timur";
+  "Dsn. Tlanak RT 11 RW 01, Ds Mudung, Kec. Kepoh Baru, Kab. Bojonegoro, Jawa Timur";
 
 /**
  * Posisi overlay di SLIDE1.jpg (1080x1920) — cover undangan.
- * Semua nilai dalam persen terhadap ukuran natural media.
  */
 export const COVER_LAYOUT = {
   natW: 1080,
   natH: 1920,
-  /** Tepi-atas nama tamu — persis di bawah teks "Kepada Yth." */
   nameTopPct: 0.9,
-  /** Tepi-atas tombol Buka — di atas gambar rumah */
   buttonTopPct: 0.75,
 };
 
 /**
  * Posisi kotak countdown.
- * 4 kotak lengkung: Hari / Jam / Menit / Detik.
- * centersX = pusat-x kotak kiri & kanan (% lebar gambar).
- * rowsY    = pusat-y area angka baris atas & bawah (% tinggi gambar).
  */
 export const COUNTDOWN_BOX = {
   natW: 1080,
   natH: 1120,
   centersXPct: [34.8, 64.8],
   rowsYPct: [40.2, 71.3],
-  /** Ukuran font angka, % dari lebar gambar */
   fontSizePct: 10.5,
 };
