@@ -28,6 +28,9 @@ export const ASSET = {
   /** Slide penutup */
   slide10: [`${CDN_W}/CLOSINGNEW.jpg`, `${RAW_W}/CLOSINGNEW.jpg`],
 
+  /** Backsound musik dari folder public/music */
+  music: "/music/mabroukalina.mp3",
+
   /** Foto galeri — masing-masing punya fallback chain sendiri */
   gallery: [
     [`${CDN_M}/P1P2.jpg`, `${RAW_M}/P1P2.jpg`],
