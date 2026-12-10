@@ -66,7 +66,7 @@ export default function Invitation() {
   };
 
   return (
-    <div className="min-h-svh w-full bg-[#52697e]">
+    <div className="min-h-svh w-full bg-[#f4f3ef]">
       {!opened && <CoverSlide guestName={guestName} onOpen={handleOpen} />}
 
       {opened && (
