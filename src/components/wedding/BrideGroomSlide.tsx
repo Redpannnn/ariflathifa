@@ -64,7 +64,7 @@ export default function BrideGroomSlide() {
       />
 
       {/* Countdown di bagian bawah Slide 4 */}
-      <div className="absolute inset-x-0 bottom-16 z-10 px-6">
+      <div className="absolute inset-x-0 bottom-14 z-10 px-6">
         <div className="mx-auto grid max-w-[340px] grid-cols-4 gap-2">
           {items.map((item) => (
             <div
