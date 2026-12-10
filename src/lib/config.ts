@@ -28,9 +28,10 @@ export const ASSET = {
   /** Slide penutup */
   slide10: [`${CDN_W}/CLOSINGNEW.jpg`, `${RAW_W}/CLOSINGNEW.jpg`],
 
-  /** Backsound musik (CDN -> GitHub RAW -> fallback lokal public/music) */
+  /** Backsound musik (ganti urutan pertama dengan URL yang sudah dites buka di browser) */
   music: [
     `${CDN_W}/mabroukalina.mp3`,
+    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/mabroukalina.mp3",
     `${RAW_W}/mabroukalina.mp3`,
     "/music/mabroukalina.mp3",
   ],
