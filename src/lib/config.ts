@@ -10,7 +10,7 @@ const CDN_M =
 const RAW_W =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/ARIF-LATHIFA";
 const RAW_M =
-  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ARIF-LATHIFA";
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/ARIF-LATHIFA";
 
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
@@ -64,6 +64,9 @@ export const WEDDING = {
       "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur",
   },
 };
+
+/** Alias tanggal countdown untuk BrideGroomSlide (Slide 4) */
+export const WEDDING_DATE = WEDDING.akad.dateISO;
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
 export const GIFTS = [
