@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ASSET, WEDDING_DATE } from "@/lib/config";
+import { MapPin } from "lucide-react";
+import {
+  ASSET,
+  MAPS_BUTTON_LAYOUT,
+  WEDDING,
+  WEDDING_DATE,
+} from "@/lib/config";
 import SmartImage from "./SmartImage";
 
 /**
- * Slide 4 — Bride & Groom + Countdown Hari, Jam, Menit, Detik di bagian bawah.
+ * Slide 4 — Bride & Groom + Countdown Hari, Jam, Menit, Detik + Tombol Maps.
  */
 export default function BrideGroomSlide() {
   const [timeLeft, setTimeLeft] = useState({
@@ -58,7 +64,7 @@ export default function BrideGroomSlide() {
       />
 
       {/* Countdown di bagian bawah Slide 4 */}
-      <div className="absolute inset-x-0 bottom-7 z-10 px-6">
+      <div className="absolute inset-x-0 bottom-16 z-10 px-6">
         <div className="mx-auto grid max-w-[340px] grid-cols-4 gap-2">
           {items.map((item) => (
             <div
@@ -75,6 +81,33 @@ export default function BrideGroomSlide() {
           ))}
         </div>
       </div>
+
+      {/* Tombol Google Maps — posisi & ukuran diatur dari MAPS_BUTTON_LAYOUT di config.ts */}
+      <a
+        href={WEDDING.akad.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          bottom: `${MAPS_BUTTON_LAYOUT.bottomPct}%`,
+          left: `${MAPS_BUTTON_LAYOUT.leftPct}%`,
+          transform: "translateX(-50%)",
+          paddingLeft: `${MAPS_BUTTON_LAYOUT.paddingX}px`,
+          paddingRight: `${MAPS_BUTTON_LAYOUT.paddingX}px`,
+          paddingTop: `${MAPS_BUTTON_LAYOUT.paddingY}px`,
+          paddingBottom: `${MAPS_BUTTON_LAYOUT.paddingY}px`,
+          fontSize: `${MAPS_BUTTON_LAYOUT.fontSize}px`,
+        }}
+        className="absolute z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#46617a] font-medium text-white shadow-[0_8px_20px_rgba(35,52,68,0.35)] transition hover:bg-[#4c542a] active:scale-95"
+      >
+        <MapPin
+          style={{
+            width: `${MAPS_BUTTON_LAYOUT.iconSize}px`,
+            height: `${MAPS_BUTTON_LAYOUT.iconSize}px`,
+          }}
+          aria-hidden
+        />
+        {MAPS_BUTTON_LAYOUT.label}
+      </a>
     </section>
   );
 }
