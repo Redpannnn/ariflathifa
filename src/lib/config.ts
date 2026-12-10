@@ -55,6 +55,7 @@ export const WEDDING = {
     venue: "Rumah Mempelai Wanita",
     address:
       "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur",
+    mapsUrl: "https://maps.app.goo.gl/YXa2JroNBjBY4kmR7",
   },
   resepsi: {
     dateLabel: "Sabtu, 10 Juli 2027",
@@ -62,11 +63,29 @@ export const WEDDING = {
     venue: "Rumah Mempelai Wanita",
     address:
       "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur",
+    mapsUrl: "https://maps.app.goo.gl/YXa2JroNBjBY4kmR7",
   },
 };
 
 /** Alias tanggal countdown untuk BrideGroomSlide (Slide 4) */
 export const WEDDING_DATE = WEDDING.akad.dateISO;
+
+/**
+ * Pengaturan posisi & ukuran tombol Google Maps di Slide 4 (dalam persen/px)
+ * Ubah angka di bawah ini untuk menggeser atau membesarkan/mengecilkan tombol.
+ */
+export const MAPS_BUTTON_LAYOUT = {
+  label: "Lihat Lokasi Acara",
+  /** Jarak dari bawah gambar (%). Makin besar = makin naik ke atas */
+  bottomPct: 3,
+  /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
+  leftPct: 50,
+  /** Ukuran lebar & tinggi tombol */
+  paddingX: 24, // kiri-kanan (px) — makin besar makin lebar
+  paddingY: 10, // atas-bawah (px) — makin besar makin tinggi
+  fontSize: 12, // ukuran teks (px)
+  iconSize: 14, // ukuran ikon pin maps (px)
+};
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
 export const GIFTS = [
