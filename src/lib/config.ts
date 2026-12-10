@@ -75,9 +75,9 @@ export const WEDDING_DATE = WEDDING.akad.dateISO;
  * Ubah angka di bawah ini untuk menggeser atau membesarkan/mengecilkan tombol.
  */
 export const MAPS_BUTTON_LAYOUT = {
-  label: "Lihat Lokasi Acara",
+  label: "Lokasi Acara",
   /** Jarak dari bawah gambar (%). Makin besar = makin naik ke atas */
-  bottomPct: 27.5,
+  bottomPct: 47.5,
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Ukuran lebar & tinggi tombol */
