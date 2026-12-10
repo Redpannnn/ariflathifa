@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import {
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Eye,
   EyeOff,
@@ -16,11 +18,22 @@ import SmartImage from "./SmartImage";
 
 /**
  * Slide 8 — Gift & Gallery (wallpaper BG).
- * Galeri foto prewedding + kartu hadiah dengan tombol untuk
- * hide/unhide isi hadiahnya.
+ * Galeri foto prewedding (preview utama + thumbnail) + kartu hadiah
+ * dengan tombol untuk hide/unhide isi hadiahnya.
  */
 export default function GiftGallerySlide() {
   const [showGift, setShowGift] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const gallery = ASSET.gallery ?? [];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
+  };
 
   const copyAccount = async (account: string, bank: string) => {
     try {
@@ -55,31 +68,75 @@ export default function GiftGallerySlide() {
 
       <div className="relative z-10 mx-auto w-full max-w-[440px] space-y-14 px-5 py-16">
         {/* ── Galeri ── */}
-        <div>
-          <h2 className="text-center font-script text-4xl text-[#4c542a] drop-shadow-sm">
-            Our Gallery
-          </h2>
-          <p className="mt-1 text-center font-elegant text-sm italic text-[#4c542a] [text-shadow:0_1px_6px_rgba(255,255,255,0.5)]">
-            Momen bahagia yang telah kami lalui
-          </p>
+        {gallery.length > 0 && (
+          <div>
+            <h2 className="text-center font-script text-4xl text-[#4c542a] drop-shadow-sm">
+              Our Gallery
+            </h2>
+            <p className="mt-1 text-center font-elegant text-sm italic text-[#4c542a] [text-shadow:0_1px_6px_rgba(255,255,255,0.5)]">
+              Momen bahagia yang telah kami lalui
+            </p>
 
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {ASSET.gallery.map((srcs, i) => (
-              <figure
-                key={srcs[0]}
-                className={`overflow-hidden rounded-2xl border border-white/70 shadow-[0_10px_30px_rgba(35,52,68,0.35)] ${
-                  i === ASSET.gallery.length - 1 ? "col-span-2" : ""
-                }`}
-              >
-                <SmartImage
-                  srcs={srcs}
-                  alt={`Galeri prewedding Maestro & Farida ${i + 1}`}
-                  className="block aspect-[2/3] h-auto w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </figure>
-            ))}
+            {/* Preview Besar */}
+            <div className="relative mt-6 overflow-hidden rounded-3xl border-[3px] border-white bg-white/40 shadow-[0_12px_32px_rgba(35,52,68,0.35)] backdrop-blur-sm">
+              <SmartImage
+                srcs={gallery[activeIndex]}
+                alt={`Galeri prewedding Maestro & Farida ${activeIndex + 1}`}
+                className="block max-h-[420px] w-full object-contain transition-all duration-300"
+              />
+
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Foto sebelumnya"
+                    className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4c542a] shadow transition hover:bg-white active:scale-95"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Foto berikutnya"
+                    className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4c542a] shadow transition hover:bg-white active:scale-95"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Preview Kecil (Thumbnail Strip) */}
+            {gallery.length > 1 && (
+              <div className="mt-3.5 grid grid-cols-5 gap-2">
+                {gallery.map((srcs, i) => {
+                  const isActive = i === activeIndex;
+                  return (
+                    <button
+                      key={srcs[0]}
+                      type="button"
+                      onClick={() => setActiveIndex(i)}
+                      aria-label={`Lihat foto ${i + 1}`}
+                      className={`overflow-hidden rounded-xl border-2 transition-all duration-200 ${
+                        isActive
+                          ? "scale-[1.03] border-[#4c542a] ring-2 ring-[#4c542a]/30"
+                          : "border-white/80 opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <SmartImage
+                        srcs={srcs}
+                        alt={`Thumbnail ${i + 1}`}
+                        className="block aspect-[3/4] h-auto w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        </div>
+        )}
 
         {/* ── Hadiah ── */}
         <div className="rounded-[3rem] border border-white/70 bg-white/85 px-7 py-10 text-center shadow-[0_20px_60px_rgba(35,52,68,0.35)] backdrop-blur-md">
@@ -138,7 +195,7 @@ export default function GiftGallerySlide() {
               ))}
 
               <div className="rounded-2xl border border-[#46617a]/15 bg-white/95 p-4 shadow-sm">
-                <p className="flex items-center gap-2 font-elegant font-semibold text-[#4c542a]">
+                <p className="flex items-center gap-2 font-elegant font-semibold text-[#46617a]">
                   <MapPin className="h-4 w-4" aria-hidden />
                   Kirim Kado Fisik
                 </p>
