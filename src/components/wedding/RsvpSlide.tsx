@@ -156,7 +156,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
         {/* ── Form konfirmasi ── */}
         <div className="mx-auto w-full max-w-[400px] rounded-3xl border border-white/60 bg-white/80 p-6 shadow-[0_18px_50px_rgba(35,52,68,0.3)] backdrop-blur-md">
           <div className="text-center">
-            <h2 className="font-script text-4xl text-[#31485e]">RSVP</h2>
+            <h2 className="font-script text-4xl text-[#46617a]">RSVP</h2>
             <p className="mt-1 font-elegant text-sm italic text-[#5a7089]">
               Mohon konfirmasi kehadiran anda
             </p>
@@ -238,7 +238,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
             <Button
               type="submit"
               disabled={sending}
-              className="w-full gap-2 rounded-full bg-[#46617a] py-2.5 hover:bg-[#3a5268]"
+              className="w-full gap-2 rounded-full bg-[#46617a] py-2.5 hover:bg-[#46617a]"
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -260,7 +260,7 @@ export default function RsvpSlide({ guestName }: RsvpSlideProps) {
               className="h-5 w-5 text-[#46617a]"
               aria-hidden
             />
-            <h3 className="font-elegant text-lg font-semibold tracking-wide text-[#31485e]">
+            <h3 className="font-elegant text-lg font-semibold tracking-wide text-[#46617a]">
               Ucapan &amp; Doa
             </h3>
             <span className="ml-auto rounded-full bg-[#46617a]/10 px-2.5 py-0.5 text-xs font-medium text-[#46617a]">
