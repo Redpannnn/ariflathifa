@@ -144,16 +144,10 @@ export default function GiftGallerySlide() {
             Wedding Gift
           </h2>
 
-          <p className="mt-4 font-elegant text-[15px] leading-relaxed text-[#4c542a]">
-            Doa restu anda merupakan karunia yang sangat berarti bagi kami,
-            dan jika memberi adalah tanda kasih, anda dapat memberikan kado
-            secara online.
-          </p>
-
           <Button
             onClick={() => setShowGift((v) => !v)}
             aria-expanded={showGift}
-            className="mt-7 gap-2 rounded-full bg-[#46617a] px-7 py-2.5 hover:bg-[#4c542a]"
+            className="mt-7 gap-2 rounded-full bg-[#4c542a] px-7 py-2.5 hover:bg-[#4c542a]"
           >
             {showGift ? (
               <EyeOff className="h-4 w-4" aria-hidden />
