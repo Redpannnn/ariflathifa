@@ -97,7 +97,7 @@ export default function BrideGroomSlide() {
           paddingBottom: `${MAPS_BUTTON_LAYOUT.paddingY}px`,
           fontSize: `${MAPS_BUTTON_LAYOUT.fontSize}px`,
         }}
-        className="absolute z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#46617a] font-medium text-white shadow-[0_8px_20px_rgba(35,52,68,0.35)] transition hover:bg-[#4c542a] active:scale-95"
+        className="absolute z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#4c542a] font-medium text-white shadow-[0_8px_20px_rgba(35,52,68,0.35)] transition hover:bg-[#4c542a] active:scale-95"
       >
         <MapPin
           style={{
