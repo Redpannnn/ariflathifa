@@ -17,6 +17,7 @@ export default function Invitation() {
 
   const [opened, setOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [musicIdx, setMusicIdx] = useState(0);
   const [resolvedName, setResolvedName] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -108,17 +109,23 @@ export default function Invitation() {
     }
   };
 
+  const currentMusicSrc =
+    ASSET.music[Math.min(musicIdx, ASSET.music.length - 1)];
+
   return (
     <div className="min-h-svh w-full bg-[#e8edf1]">
-      {/* Elemen audio dirender langsung di DOM agar tidak diblokir Safari/Mobile */}
+      {/* Elemen audio di dalam DOM dengan fallback chain CDN -> RAW -> Lokal */}
       <audio
         ref={audioRef}
-        src={ASSET.music}
+        src={currentMusicSrc}
         loop
         preload="auto"
         playsInline
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setMusicIdx((i) => (i < ASSET.music.length - 1 ? i + 1 : i));
+        }}
       />
 
       {!opened && <CoverSlide guestName={guestName} onOpen={handleOpen} />}
