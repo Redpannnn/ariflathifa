@@ -14,19 +14,19 @@ const RAW_M =
 
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
-  cover: [`${CDN_W}/SLIDE1.jpg`, `${RAW_W}/SLIDE1.jpg`],
+  cover: [`${CDN_W}/SLIDE1NEW.jpg`, `${RAW_W}/SLIDE1NEW.jpg`],
   /** Slide 2 — video pembuka */
-  hero: [`${CDN_W}/SLIDE2P2.mp4`, `${RAW_W}/SLIDE2P2.mp4`],
+  hero: [`${CDN_W}/SLIDE2NEW.mp4`, `${RAW_W}/SLIDE2NEW.mp4`],
   /** Slide 3 — video */
-  slide3: [`${CDN_W}/SLIDE3.mp4`, `${RAW_W}/SLIDE3.mp4`],
+  slide3: [`${CDN_W}/SLIDE3NEW.mp4`, `${RAW_W}/SLIDE3NEW.mp4`],
   /** Slide 4 — gambar */
-  slide4: [`${CDN_W}/SLIDE4P2.jpg`, `${RAW_W}/SLIDE4P2.jpg`],
+  slide4: [`${CDN_W}/SLIDE4NEW.jpg`, `${RAW_W}/SLIDE4NEW.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
   /** Slide penutup */
-  slide10: [`${CDN_W}/CLOSINGP3.jpg`, `${RAW_W}/CLOSINGP3.jpg`],
+  slide10: [`${CDN_W}/CLOSINGNEW.jpg`, `${RAW_W}/CLOSINGNEW.jpg`],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
   gallery: [
