@@ -26,31 +26,6 @@ export default function Invitation() {
   const guestName = resolvedName ?? literalName;
 
   useEffect(() => {
-    const audio = new Audio(ASSET.music);
-    audio.loop = true;
-    audio.preload = "auto";
-    audioRef.current = audio;
-
-    const onPlay = () => setIsPlaying(true);
-    const onPause = () => setIsPlaying(false);
-    const onError = () => {
-      console.error("Gagal memuat file audio:", ASSET.music);
-      setIsPlaying(false);
-    };
-
-    audio.addEventListener("play", onPlay);
-    audio.addEventListener("pause", onPause);
-    audio.addEventListener("error", onError);
-
-    return () => {
-      audio.pause();
-      audio.removeEventListener("play", onPlay);
-      audio.removeEventListener("pause", onPause);
-      audio.removeEventListener("error", onError);
-    };
-  }, []);
-
-  useEffect(() => {
     if (!code) return;
     let alive = true;
     fetch(`/api/guests/lookup?code=${encodeURIComponent(code.toLowerCase())}`)
@@ -79,19 +54,33 @@ export default function Invitation() {
 
     const audio = audioRef.current;
     if (audio) {
-      audio.currentTime = 0;
-      audio.play().catch((err) => {
-        console.warn("Autoplay tertahan browser:", err);
-      });
+      audio.muted = false;
+      audio.volume = 1;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch((err) => {
+            console.warn("Autoplay tertahan browser:", err);
+            setIsPlaying(false);
+          });
+      }
     }
   };
 
+  // Fallback jika sentuhan pertama tertahan kebijakan browser
   useEffect(() => {
     if (!opened || isPlaying) return;
 
     const unlockAudio = () => {
-      if (audioRef.current && audioRef.current.paused) {
-        audioRef.current.play().catch(() => {});
+      const audio = audioRef.current;
+      if (audio && audio.paused) {
+        audio
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {});
       }
     };
 
@@ -110,13 +99,28 @@ export default function Invitation() {
 
     if (!audio.paused) {
       audio.pause();
+      setIsPlaying(false);
     } else {
-      audio.play().catch(() => {});
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
     }
   };
 
   return (
     <div className="min-h-svh w-full bg-[#e8edf1]">
+      {/* Elemen audio dirender langsung di DOM agar tidak diblokir Safari/Mobile */}
+      <audio
+        ref={audioRef}
+        src={ASSET.music}
+        loop
+        preload="auto"
+        playsInline
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
+
       {!opened && <CoverSlide guestName={guestName} onOpen={handleOpen} />}
 
       {opened && (
@@ -137,7 +141,10 @@ export default function Invitation() {
           <RsvpSlide guestName={guestName} />
 
           {/* Penutup */}
-          <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Arif & Lathifa" />
+          <ImageSlide
+            srcs={ASSET.slide10}
+            alt="Penutup — terima kasih Arif & Lathifa"
+          />
 
           {/* Tombol melayang Play/Pause musik */}
           <button
