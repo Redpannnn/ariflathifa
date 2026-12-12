@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import {
   ASSET,
+  COUNTDOWN_BOX,
   MAPS_BUTTON_LAYOUT,
   WEDDING,
   WEDDING_DATE,
@@ -12,6 +13,7 @@ import SmartImage from "./SmartImage";
 
 /**
  * Slide 4 — Bride & Groom + Countdown Hari, Jam, Menit, Detik + Tombol Maps.
+ * Menggunakan @container (cqw) dan posisi % agar presisi di semua ukuran HP maupun desktop.
  */
 export default function BrideGroomSlide() {
   const [timeLeft, setTimeLeft] = useState({
@@ -53,7 +55,7 @@ export default function BrideGroomSlide() {
 
   return (
     <section
-      className="relative w-full overflow-hidden"
+      className="@container relative w-full overflow-hidden"
       aria-label="Bride & Groom dan hitung mundur acara"
     >
       {/* Gambar Slide 4 */}
@@ -63,18 +65,27 @@ export default function BrideGroomSlide() {
         className="block h-auto w-full object-cover"
       />
 
-      {/* Countdown di bagian bawah Slide 4 */}
-      <div className="absolute inset-x-0 bottom-14 z-10 px-6">
-        <div className="mx-auto grid max-w-[340px] grid-cols-4 gap-2">
+      {/* Countdown proporsional — posisi & skala diatur dari COUNTDOWN_BOX di config.ts */}
+      <div
+        style={{
+          bottom: `${COUNTDOWN_BOX.bottomPct}%`,
+          left: `${COUNTDOWN_BOX.leftPct}%`,
+          width: `${COUNTDOWN_BOX.widthPct}%`,
+          transform: `translateX(-50%) scale(${COUNTDOWN_BOX.scale})`,
+          transformOrigin: "bottom center",
+        }}
+        className="absolute z-10"
+      >
+        <div className="grid grid-cols-4 gap-[2cqw]">
           {items.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col items-center justify-center rounded-2xl border border-white/75 bg-white/85 py-2.5 shadow-[0_8px_24px_rgba(35,52,68,0.3)] backdrop-blur-md"
+              className="flex flex-col items-center justify-center rounded-[3.2cqw] border border-white/75 bg-white/85 py-[2.2cqw] shadow-[0_6px_20px_rgba(35,52,68,0.25)] backdrop-blur-md"
             >
-              <span className="font-elegant text-xl font-bold tabular-nums text-[#4c542a]">
+              <span className="font-elegant text-[4.5cqw] font-bold leading-tight tabular-nums text-[#4c542a]">
                 {String(item.value).padStart(2, "0")}
               </span>
-              <span className="text-[11px] font-medium text-[#46617a]">
+              <span className="mt-[0.4cqw] text-[2.4cqw] font-medium text-[#46617a]">
                 {item.label}
               </span>
             </div>
@@ -82,7 +93,7 @@ export default function BrideGroomSlide() {
         </div>
       </div>
 
-      {/* Tombol Google Maps — posisi & ukuran diatur dari MAPS_BUTTON_LAYOUT di config.ts */}
+      {/* Tombol Google Maps proporsional — diatur dari MAPS_BUTTON_LAYOUT di config.ts */}
       <a
         href={WEDDING.akad.mapsUrl}
         target="_blank"
@@ -90,22 +101,14 @@ export default function BrideGroomSlide() {
         style={{
           bottom: `${MAPS_BUTTON_LAYOUT.bottomPct}%`,
           left: `${MAPS_BUTTON_LAYOUT.leftPct}%`,
-          transform: "translateX(-50%)",
-          paddingLeft: `${MAPS_BUTTON_LAYOUT.paddingX}px`,
-          paddingRight: `${MAPS_BUTTON_LAYOUT.paddingX}px`,
-          paddingTop: `${MAPS_BUTTON_LAYOUT.paddingY}px`,
-          paddingBottom: `${MAPS_BUTTON_LAYOUT.paddingY}px`,
-          fontSize: `${MAPS_BUTTON_LAYOUT.fontSize}px`,
+          transform: `translateX(-50%) scale(${MAPS_BUTTON_LAYOUT.scale})`,
+          transformOrigin: "center",
+          backgroundColor: MAPS_BUTTON_LAYOUT.bgColor,
+          color: MAPS_BUTTON_LAYOUT.textColor,
         }}
-        className="absolute z-20 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#4c542a] font-medium text-white shadow-[0_8px_20px_rgba(35,52,68,0.35)] transition hover:bg-[#4c542a] active:scale-95"
+        className="absolute z-20 inline-flex items-center gap-[1.2cqw] whitespace-nowrap rounded-full px-[3.6cqw] py-[1.3cqw] text-[2.3cqw] font-medium shadow-[0_6px_16px_rgba(35,52,68,0.3)] transition hover:opacity-90 active:scale-95"
       >
-        <MapPin
-          style={{
-            width: `${MAPS_BUTTON_LAYOUT.iconSize}px`,
-            height: `${MAPS_BUTTON_LAYOUT.iconSize}px`,
-          }}
-          aria-hidden
-        />
+        <MapPin className="h-[2.5cqw] w-[2.5cqw]" aria-hidden />
         {MAPS_BUTTON_LAYOUT.label}
       </a>
     </section>
