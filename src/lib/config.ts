@@ -16,7 +16,7 @@ export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
   cover: [`${CDN_W}/SLIDE1NEW.jpg`, `${RAW_W}/SLIDE1NEW.jpg`],
   /** Slide 2 — video pembuka */
-  hero: [`${CDN_W}/SLIDE2NEW.mp4`, `${RAW_W}/SLIDE2NEW.mp4`],
+  hero: [`${CDN_W}/SLIDE2NEWP2.mp4`, `${RAW_W}/SLIDE2NEWP2.mp4`],
   /** Slide 3 — video */
   slide3: [`${CDN_W}/SLIDE3NEW.mp4`, `${RAW_W}/SLIDE3NEW.mp4`],
   /** Slide 4 — gambar */
