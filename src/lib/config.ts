@@ -20,13 +20,13 @@ export const ASSET = {
   /** Slide 3 — video */
   slide3: [`${CDN_W}/SLIDE3NEW.mp4`, `${RAW_W}/SLIDE3NEW.mp4`],
   /** Slide 4 — gambar */
-  slide4: [`${CDN_W}/SLIDE4NEW.jpg`, `${RAW_W}/SLIDE4NEW.jpg`],
+  slide4: [`${CDN_W}/SLIDE4NEWP2.jpg`, `${RAW_W}/SLIDE4NEWP2.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
   /** Slide penutup */
-  slide10: [`${CDN_W}/CLOSINGNEW.jpg`, `${RAW_W}/CLOSINGNEW.jpg`],
+  slide10: [`${CDN_W}/CLOSINGNEWP2.jpg`, `${RAW_W}/CLOSINGNEWP2.jpg`],
 
   /** Backsound musik (CDN -> GitHub RAW -> fallback lokal public/music) */
   music: [
