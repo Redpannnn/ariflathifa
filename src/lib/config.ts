@@ -103,9 +103,9 @@ export const COUNTDOWN_BOX = {
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Lebar total deretan 4 kotak (%) terhadap lebar gambar */
-  widthPct: 74,
+  widthPct: 68,
   /** Skala besar-kecil keseluruhan kotak (1 = normal, 0.85 = lebih kecil, 1.1 = lebih besar) */
-  scale: 1,
+  scale: 0.85,
 };
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
