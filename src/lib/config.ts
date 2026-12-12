@@ -30,10 +30,10 @@ export const ASSET = {
 
   /** Backsound musik (CDN -> GitHub RAW -> fallback lokal public/music) */
   music: [
-    `${CDN_W}/mabroukalina.mp3`,
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/mabroukalina.mp3",
-    `${RAW_W}/mabroukalina.mp3`,
-    "/music/mabroukalina.mp3",
+    `${CDN_W}/ramysabry.mp3`,
+    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ramysabry.mp3",
+    `${RAW_W}/ramysabry.mp3`,
+    "/music/ramysabry.mp3",
   ],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
@@ -50,27 +50,27 @@ export const WEDDING = {
   couple: "Arif & Lathifa",
   groomShort: "Arif",
   brideShort: "Lathifa",
-  groomFull: "Maestro Ade Pratama",
-  groomParents: "Bapak Arif & Ibu Dewi",
-  brideFull: "Farida Septiani",
-  brideParents: "Bapak Anto & Ibu Umi",
+  groomFull: "Moh Arif",
+  groomParents: "(Alm) Bapak Rodli & Ibu Lum'atut Durroh",
+  brideFull: "Lathifa",
+  brideParents: "(Alm) Bapak Muntari & Ibu Siti Sa'adah",
 
   /** Target countdown — acara akad nikah */
   akad: {
-    dateISO: "2027-07-10T08:00:00+07:00",
-    dateLabel: "Sabtu, 10 Juli 2027",
-    timeLabel: "Pukul 08.00 - 09.00 WIB",
-    venue: "Rumah Mempelai Wanita",
+    dateISO: "2027-03-21T12:00:00+07:00",
+    dateLabel: "Ahad, 21 Maret 2027",
+    timeLabel: "Pukul Siang-Malam",
+    venue: "Rumah Mempelai Pria",
     address:
-      "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur",
+      "Dsn. Tlanak RT 11 RW 01, Ds Mudung, Kec. Kepoh Baru, Kab. Bojonegoro,  Jawa Timur",
     mapsUrl: "https://maps.app.goo.gl/YXa2JroNBjBY4kmR7",
   },
   resepsi: {
-    dateLabel: "Sabtu, 10 Juli 2027",
-    timeLabel: "Pukul 09.00 - Selesai",
-    venue: "Rumah Mempelai Wanita",
+    dateLabel: "Ahad, 21 Maret 2027",
+    timeLabel: "Pukul Siang-Malam",
+    venue: "Rumah Mempelai Pria",
     address:
-      "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur",
+      "Dsn. Tlanak RT 11 RW 01, Ds Mudung, Kec. Kepoh Baru, Kab. Bojonegoro,  Jawa Timur",
     mapsUrl: "https://maps.app.goo.gl/YXa2JroNBjBY4kmR7",
   },
 };
