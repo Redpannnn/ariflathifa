@@ -84,11 +84,11 @@ export const WEDDING_DATE = WEDDING.akad.dateISO;
 export const MAPS_BUTTON_LAYOUT = {
   label: "Lokasi Acara",
   /** Jarak dari bawah gambar (%). Makin besar = makin naik, makin kecil = makin turun */
-  bottomPct: 36.2,
+  bottomPct: 36.5,
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
   /** Skala besar-kecil tombol (1 = normal, 0.85 = lebih kecil, 1.15 = lebih besar) */
-  scale: 1,
+  scale: 0.85,
   /** Warna tombol */
   bgColor: "#4c542a",
   textColor: "#ffffff",
