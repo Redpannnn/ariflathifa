@@ -20,20 +20,20 @@ export const ASSET = {
   /** Slide 3 — video */
   slide3: [`${CDN_W}/SLIDE3NEW.mp4`, `${RAW_W}/SLIDE3NEW.mp4`],
   /** Slide 4 — gambar */
-  slide4: [`${CDN_W}/SLIDE4NEWP2.jpg`, `${RAW_W}/SLIDE4NEWP2.jpg`],
+  slide4: [`${CDN_W}/SLIDE4NEW.jpg`, `${RAW_W}/SLIDE4NEW.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
   /** Slide penutup */
-  slide10: [`${CDN_W}/CLOSINGNEWP2.jpg`, `${RAW_W}/CLOSINGNEWP2.jpg`],
+  slide10: [`${CDN_W}/CLOSINGNEW.jpg`, `${RAW_W}/CLOSINGNEW.jpg`],
 
-  /** Backsound musik (ganti urutan pertama dengan URL yang sudah dites buka di browser) */
+  /** Backsound musik (CDN -> GitHub RAW -> fallback lokal public/music) */
   music: [
-    `${CDN_W}/ramysabry.mp3`,
-    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/ramysabry.mp3",
-    `${RAW_W}/ramysabry.mp3`,
-    "/music/ramysabry.mp3",
+    `${CDN_W}/mabroukalina.mp3`,
+    "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/mabroukalina.mp3",
+    `${RAW_W}/mabroukalina.mp3`,
+    "/music/mabroukalina.mp3",
   ],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
@@ -79,22 +79,33 @@ export const WEDDING = {
 export const WEDDING_DATE = WEDDING.akad.dateISO;
 
 /**
- * Pengaturan posisi, ukuran, & warna tombol Google Maps di Slide 4
+ * Pengaturan posisi & skala tombol Google Maps di Slide 4
  */
 export const MAPS_BUTTON_LAYOUT = {
   label: "Lokasi Acara",
-  /** Jarak dari bawah gambar (%). Makin besar = makin naik ke atas */
-  bottomPct: 38.5,
+  /** Jarak dari bawah gambar (%). Makin besar = makin naik, makin kecil = makin turun */
+  bottomPct: 36.2,
   /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
   leftPct: 50,
-  /** Ukuran lebar & tinggi tombol */
-  paddingX: 17, // kiri-kanan (px)
-  paddingY: 6, // atas-bawah (px)
-  fontSize: 7, // ukuran teks (px)
-  iconSize: 8, // ukuran ikon pin maps (px)
-  /** Warna tombol (kode hex) */
-  bgColor: "#4b5d3b", // hijau sage menyatu dengan tema
-  textColor: "#ffffff", // warna teks & ikon
+  /** Skala besar-kecil tombol (1 = normal, 0.85 = lebih kecil, 1.15 = lebih besar) */
+  scale: 1,
+  /** Warna tombol */
+  bgColor: "#4c542a",
+  textColor: "#ffffff",
+};
+
+/**
+ * Pengaturan posisi & skala kotak Countdown (Hari, Jam, Menit, Detik) di Slide 4
+ */
+export const COUNTDOWN_BOX = {
+  /** Jarak dari bawah gambar (%). Makin kecil = makin turun ke bawah */
+  bottomPct: 5.5,
+  /** Posisi horizontal (%). 50 = tepat di tengah, <50 geser kiri, >50 geser kanan */
+  leftPct: 50,
+  /** Lebar total deretan 4 kotak (%) terhadap lebar gambar */
+  widthPct: 74,
+  /** Skala besar-kecil keseluruhan kotak (1 = normal, 0.85 = lebih kecil, 1.1 = lebih besar) */
+  scale: 1,
 };
 
 /** Hadiah — edit bebas sesuai kebutuhan. */
@@ -115,15 +126,4 @@ export const COVER_LAYOUT = {
   natH: 1920,
   nameTopPct: 0.9,
   buttonTopPct: 0.75,
-};
-
-/**
- * Posisi kotak countdown.
- */
-export const COUNTDOWN_BOX = {
-  natW: 1080,
-  natH: 1120,
-  centersXPct: [34.8, 64.8],
-  rowsYPct: [40.2, 71.3],
-  fontSizePct: 10.5,
 };
