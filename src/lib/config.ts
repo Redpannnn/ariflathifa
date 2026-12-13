@@ -14,19 +14,19 @@ const RAW_M =
 
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar jpg) */
-  cover: [`${CDN_W}/SLIDE1NEW.jpg`, `${RAW_W}/SLIDE1NEW.jpg`],
+  cover: [`${CDN_W}/ARLA1.jpg`, `${RAW_W}/ARLA1.jpg`],
   /** Slide 2 — video pembuka */
-  hero: [`${CDN_W}/SLIDE2NEWP2.mp4`, `${RAW_W}/SLIDE2NEWP2.mp4`],
+  hero: [`${CDN_W}/ARLA2.mp4`, `${RAW_W}/ARLA2.mp4`],
   /** Slide 3 — video */
-  slide3: [`${CDN_W}/SLIDE3NEW.mp4`, `${RAW_W}/SLIDE3NEW.mp4`],
+  slide3: [`${CDN_W}/ARLA3.mp4`, `${RAW_W}/ARLA3.mp4`],
   /** Slide 4 — gambar */
-  slide4: [`${CDN_W}/SLIDE4NEWP2.jpg`, `${RAW_W}/SLIDE4NEWP2.jpg`],
+  slide4: [`${CDN_W}/ARLA4.jpg`, `${RAW_W}/ARLA4.jpg`],
 
   /** Wallpaper gift & RSVP */
   bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
   /** Slide penutup */
-  slide10: [`${CDN_W}/CLOSINGNEWP2.jpg`, `${RAW_W}/CLOSINGNEWP2.jpg`],
+  slide10: [`${CDN_W}/ARLACLOSING.jpg`, `${RAW_W}/ARLACLOSING.jpg`],
 
   /** Backsound musik (CDN -> GitHub RAW -> fallback lokal public/music) */
   music: [
@@ -57,7 +57,7 @@ export const WEDDING = {
 
   /** Target countdown — acara akad nikah */
   akad: {
-    dateISO: "2027-03-21T12:00:00+07:00",
+    dateISO: "2027-03-21T09:00:00+07:00",
     dateLabel: "Ahad, 21 Maret 2027",
     timeLabel: "Pukul Siang-Malam",
     venue: "Rumah Mempelai Pria",
