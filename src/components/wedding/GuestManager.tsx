@@ -165,7 +165,9 @@ export default function GuestManager() {
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data?.error ?? "Gagal tambah tamu");
-      toast.success("Tamu ditambahkan", { description: `${name} — /?to=${data.guest.code}` });
+      toast.success("Tamu ditambahkan", {
+        description: `${name} — /?to=${data.guest.code}`,
+      });
       setNewName("");
       setNewCode("");
       fetchGuests();
@@ -268,13 +270,28 @@ export default function GuestManager() {
     }
   };
 
-  const copyLink = async (code: string) => {
-    const link = `${window.location.origin}/?to=${code}`;
+  const copyInvitation = async (guest: Guest) => {
+    const link = `${window.location.origin}/?to=${guest.code}`;
+    const message = `Assalamualaikum Wr. Wb
+
+Dengan memohon Rahmat dan Ridho Allah SWT, dan tanpa mengurangi rasa hormat kami, melalui media sosial ini kami *Muhammad Arif & Siti Lathifa* mengundang Bapak/Ibu/Saudara/i Memoraa Invitation untuk berkenan hadir di acara pernikahan kami.
+
+Detail Acara:
+Link undangan: ${link}
+
+Merupakan suatu kehormatan dan kebahagiaan jika Anda bersedia hadir dan turut memberikan doa restu untuk kami.
+
+Terima kasih kami sampaikan kepada Bapak/Ibu/Saudara/i ${guest.name}
+
+Wassalamualaikum Wr. Wb`;
+
     try {
-      await navigator.clipboard.writeText(link);
-      toast.success("Link undangan disalin", { description: link });
+      await navigator.clipboard.writeText(message);
+      toast.success("Ucapan undangan disalin", {
+        description: `Siap dikirim ke ${guest.name}`,
+      });
     } catch {
-      toast.error("Gagal menyalin link", { description: link });
+      toast.error("Gagal menyalin ucapan", { description: link });
     }
   };
 
@@ -480,7 +497,7 @@ export default function GuestManager() {
                           <TableHead className="text-[#3d566e]">Nama</TableHead>
                           <TableHead className="text-[#3d566e]">Kode</TableHead>
                           <TableHead className="text-[#3d566e]">
-                            Link Undangan
+                            Ucapan Undangan
                           </TableHead>
                           <TableHead className="text-[#3d566e]">Dibuat</TableHead>
                           <TableHead className="text-right text-[#3d566e]">
@@ -506,11 +523,11 @@ export default function GuestManager() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                onClick={() => copyLink(g.code)}
+                                onClick={() => copyInvitation(g)}
                                 className="h-8 gap-1.5 rounded-full px-3 text-xs text-[#46617a] hover:bg-[#46617a] hover:text-white"
                               >
                                 <Copy className="h-3.5 w-3.5" aria-hidden />
-                                Salin Link
+                                Salin Ucapan
                               </Button>
                             </TableCell>
                             <TableCell className="text-xs text-[#64798c]">
