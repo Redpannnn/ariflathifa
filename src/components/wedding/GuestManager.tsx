@@ -288,7 +288,7 @@ Atas perhatian dan doa restunya, kami mengucapkan terima kasih.
 Wassalamu’alaikum Warahmatullahi Wabarakatuh.
 
 Hormat kami,
-Muhammad Arif Dimyati & Siti Lathifatur Rohmah🤍`;
+Arif & Lathifa🤍`;
 
     try {
       await navigator.clipboard.writeText(message);
