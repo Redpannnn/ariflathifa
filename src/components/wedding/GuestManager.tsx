@@ -272,18 +272,23 @@ export default function GuestManager() {
 
   const copyInvitation = async (guest: Guest) => {
     const link = `${window.location.origin}/?to=${guest.code}`;
-    const message = `Assalamualaikum Wr. Wb
+    const message = `Assalamu’alaikum Warahmatullahi Wabarakatuh.
 
-Dengan memohon Rahmat dan Ridho Allah SWT, dan tanpa mengurangi rasa hormat kami, melalui media sosial ini kami *Muhammad Arif & Siti Lathifa* mengundang Bapak/Ibu/Saudara/i Memoraa Invitation untuk berkenan hadir di acara pernikahan kami.
+Dengan memohon rahmat dan ridho Allah SWT, serta tanpa mengurangi rasa hormat, melalui pesan ini kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam acara pernikahan kami.
+
+Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan meluangkan waktu untuk hadir serta turut memberikan doa restu bagi perjalanan baru kami.
 
 Detail Acara:
-Link undangan: ${link}
+${link}
 
-Merupakan suatu kehormatan dan kebahagiaan jika Anda bersedia hadir dan turut memberikan doa restu untuk kami.
+Besar harapan kami atas kehadiran dan doa tulus dari Bapak/Ibu/Saudara/i. Semoga Allah SWT senantiasa melimpahkan keberkahan dan kebaikan kepada kita semua.
 
-Terima kasih kami sampaikan kepada Bapak/Ibu/Saudara/i ${guest.name}
+Atas perhatian dan doa restunya, kami mengucapkan terima kasih.
 
-Wassalamualaikum Wr. Wb`;
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.
+
+Hormat kami,
+Muhammad Arif Dimyati & Siti Lathifatur Rohmah🤍`;
 
     try {
       await navigator.clipboard.writeText(message);
